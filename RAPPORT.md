@@ -1,13 +1,15 @@
 # RAPPORT DevSecOps · NexaNotes
 
-Nom(s) :
-Dépôt GitHub :
+Nom(s) :Lesueur Anthony
+Dépôt GitHub :https://github.com/anthonylesueurbts22-code
 
 ## Jour 1 · Pipeline CI, SAST et secrets
 - Lien de la première exécution verte :
 - Capture de la protection de branche :
 - Findings Semgrep (règle, fichier:ligne, décision, justification) :
 - Findings Gitleaks (règle, fichier, décision, justification) :
+
+ # Pull request : CI / build-test (pull_request)Successful in 35s
 
 ## Jour 2 · Dépendances, image et IaC
 - Nombre de CVE HIGH/CRITICAL avant / après (trivy fs, trivy image) :
