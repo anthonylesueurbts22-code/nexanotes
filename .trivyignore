@@ -1,0 +1,8 @@
+# Exceptions de vulnérabilités NexaNotes (format : ID [exp:AAAA-MM-JJ])
+# Chaque exception : justification, responsable, ticket, date de revue.
+#
+# Exemple (inactif) : situation de départ du TP 3, si la migration vers Flask 3 n'avait pas pu être faite.
+# CVE-2024-34069 : Werkzeug, exécution de code via le débogueur interactif.
+#   Non exploitable en production : l'application tourne sous gunicorn, débogueur jamais activé.
+#   Responsable : equipe-api · Ticket : SEC-42 · Migration Flask 3 prévue au sprint 12.
+# CVE-2024-34069 exp:2027-01-31
