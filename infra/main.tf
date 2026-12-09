@@ -18,13 +18,36 @@ variable "admin_cidr" {
   default     = "203.0.113.0/24" # plage de documentation RFC 5737, à remplacer
 }
 
+data "aws_caller_identity" "current" {}
+
 resource "aws_kms_key" "exports" {
-  description         = "Chiffrement du bucket des exports NexaNotes"
-  enable_key_rotation = true
+  description             = "Chiffrement du bucket des exports NexaNotes"
+  enable_key_rotation     = true
+  deletion_window_in_days = 30
+
+  # Politique explicite : seul le compte propriétaire administre la clé (CKV2_AWS_64)
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Sid       = "AdministrationParLeCompte"
+      Effect    = "Allow"
+      Principal = { AWS = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:root" }
+      Action    = "kms:*"
+      Resource  = "*"
+    }]
+  })
 }
 
 resource "aws_s3_bucket" "exports" {
   bucket = "nexanotes-exports-demo"
+}
+
+# ACL désactivées : le propriétaire du bucket possède tous les objets (CKV2_AWS_65)
+resource "aws_s3_bucket_ownership_controls" "exports" {
+  bucket = aws_s3_bucket.exports.id
+  rule {
+    object_ownership = "BucketOwnerEnforced"
+  }
 }
 
 # Plus d'ACL public-read : tout accès public est bloqué

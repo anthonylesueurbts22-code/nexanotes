@@ -1,0 +1,13 @@
+# Configuration Checkov de NexaNotes, lue automatiquement à la racine du dépôt (job iac).
+# Règle de la SECURITY-POLICY : une ligne = un contrôle, une justification, un ticket.
+# Ces exceptions sont revues chaque mois par l'équipe sécurité.
+compact: true
+skip-check:
+  # Réplication inter-régions du bucket : les exports sont régénérables à la demande depuis la base, une copie dans une 2e région n'apporte rien et double le coût. Ticket SEC-51.
+  - CKV_AWS_144
+  # Notifications d'événements S3 : aucun consommateur n'existe pour l'instant (pas de traitement asynchrone des exports). À revoir si on branche une Lambda. Ticket SEC-52.
+  - CKV2_AWS_62
+  # Groupe de sécurité « non attaché » : l'instance d'administration qui l'utilise est gérée dans le dépôt infra-commun, pas ici. Ticket SEC-53.
+  - CKV2_AWS_5
+  # Image référencée par digest : le pipeline publie dans GHCR un tag par SHA de commit, jamais écrasé ; le digest sera injecté au moment du déploiement (Kustomize). Ticket SEC-54.
+  - CKV_K8S_43

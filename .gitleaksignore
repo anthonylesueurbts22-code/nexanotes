@@ -1,2 +1,5 @@
 # Clé PaperVault commitée à l'import, RÉVOQUÉE le 07/12/2026
 4c998b194ade7ce967a0749492ab289168fc4110:app/config.py:generic-api-key:8
+# Fausse clé de démonstration contenue dans le script piege.py, commité par erreur le 09/12/2026
+# (le script a été retiré du dépôt ; il doit être lancé depuis l'extérieur, cf. TP 7). Clé factice, jamais valide.
+ed6adcabc6efada6f6d0d78a6a1bc81fabe737ae:piege.py:generic-api-key:33

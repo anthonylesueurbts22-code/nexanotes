@@ -12,6 +12,18 @@ Version 1.0 · relue en pull request comme le code · appliquée par le pipeline
 | Low | Informatif | Au fil de l'eau | Non nécessaire |
 | Présente dans le catalogue CISA KEV ou EPSS élevé | Bloquant quel que soit le score | Immédiat | Non |
 
+## Contrôles et seuils par job
+
+| Job | Outil | Ce qui bloque |
+|---|---|---|
+| `sast` | Semgrep (`p/python` + `rules/`) | Tout finding de gravité ERROR |
+| `secrets` | Gitleaks (historique complet) | Tout secret non déclaré dans `.gitleaksignore` |
+| `sca` | Trivy fs | CVE CRITICAL/HIGH avec correctif disponible |
+| `iac` | Checkov (Terraform + Kubernetes) | Tout contrôle en échec non listé dans `.checkov.yaml` |
+| `image-scan` | Trivy image | CVE, mauvaise configuration ou secret CRITICAL/HIGH |
+| `sbom` | Syft + Grype | CVE HIGH ou plus avec correctif (`--only-fixed`, même règle que Trivy) |
+| `dast` | ZAP baseline | Règles en `FAIL` dans `rules.tsv` (CSP, clickjacking, X-Content-Type-Options) |
+
 ## Exceptions
 
 Une exception est **individuelle** (un identifiant CVE ou un contrôle Checkov), **justifiée**, **datée** et **attribuée** :
