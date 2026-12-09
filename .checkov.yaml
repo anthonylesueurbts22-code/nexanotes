@@ -9,5 +9,5 @@ skip-check:
   - CKV2_AWS_62
   # Groupe de sécurité « non attaché » : l'instance d'administration qui l'utilise est gérée dans le dépôt infra-commun, pas ici. Ticket SEC-53.
   - CKV2_AWS_5
-  # Image référencée par digest : le pipeline publie dans GHCR un tag par SHA de commit, jamais écrasé ; le digest sera injecté au moment du déploiement (Kustomize). Ticket SEC-54.
+  # Image référencée par digest : l'image est publiée sous un tag immuable ; le digest sera injecté au moment du déploiement (Kustomize). Ticket SEC-54.
   - CKV_K8S_43
