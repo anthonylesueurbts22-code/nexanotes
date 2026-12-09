@@ -31,3 +31,17 @@ def test_import_yaml(client):
     assert r.status_code == 201
     assert r.get_json() == {"imported": 2}
     assert len(client.get("/notes").get_json()) == 2
+
+
+def test_search_injection_neutralisee(client):
+    client.post("/notes", json={"title": "Publique"})
+    # Avant correction, cette charge renvoyait toutes les notes (OR 1=1)
+    r = client.get("/notes/search", query_string={"q": "x' OR '1'='1"})
+    assert r.status_code == 200
+    assert r.get_json() == []
+
+
+def test_import_refuse_objets_python(client):
+    payload = "!!python/object/apply:os.system ['echo pwned']"
+    r = client.post("/notes/import", data=payload)
+    assert r.status_code >= 400

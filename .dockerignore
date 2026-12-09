@@ -1,0 +1,21 @@
+# Rien de tout ça n'a sa place dans l'image : historique Git, environnement local,
+# tests, bases de données locales, secrets, et fichiers du pipeline.
+.git
+.github
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+tests/
+*.db
+.env
+.env.*
+*.sarif
+sbom*.json
+image.tar
+zap-report.*
+infra/
+k8s/
+audit/
+piege.py

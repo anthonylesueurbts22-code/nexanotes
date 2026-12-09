@@ -1,0 +1,26 @@
+# NexaNotes n'accepte que le trafic HTTP sur le port 5000 et ne sort que vers le DNS du cluster.
+# Tout le reste (entrée comme sortie) est refusé par défaut.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: nexanotes
+  namespace: nexanotes
+spec:
+  podSelector:
+    matchLabels:
+      app: nexanotes
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: 5000
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
